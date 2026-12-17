@@ -1,8 +1,98 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101820"><title>StageSync · Amp Control</title><style>:root{color-scheme:dark;--bg:#101820;--card:#19252e;--line:#31414c;--ink:#edf3f5;--muted:#9eb0bb;--accent:#64e2b3;--danger:#ffb2a4}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,sans-serif;color:var(--ink)}header,main{max-width:850px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:5px}h1{font-size:38px;letter-spacing:-2px;margin:0}h2{font-size:19px;margin:0 0 10px}p{margin:5px 0 12px}header p,.muted,small,footer{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}.dot{color:var(--accent)}.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--muted)}.toolbar,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.panel,.device{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.devicehead{display:flex;align-items:center;gap:10px;justify-content:space-between}.devicehead strong{font-size:18px}.flex{flex:1;min-width:100px}.volume{display:flex;gap:8px;align-items:center;margin:13px 0}.volume input[type=range]{flex:1;min-width:60px;accent-color:var(--accent)}button,input,select{font:inherit;border:1px solid #485a66;border-radius:8px;color:var(--ink);background:#22333e;padding:10px;min-height:44px}button{cursor:pointer}button.primary{background:var(--accent);color:#102820;border:0;font-weight:700}button.danger{color:var(--danger);border-color:#94544e}button:disabled,input:disabled{opacity:.4;cursor:default}input[type=checkbox]{accent-color:var(--accent);min-height:0;width:20px;height:20px}input[type=number]{width:76px}input[type=text]{width:100%;max-width:230px}select{width:100%}label{display:block;color:var(--muted);margin-top:8px}.inline{display:flex;align-items:center;gap:8px;margin:8px 0}#notice,.soundstep{padding:12px;background:#22333e;border-left:3px solid var(--accent);border-radius:5px;margin:10px 0;white-space:pre-line}#notice.error{border-color:var(--danger);color:var(--danger)}.meter{height:8px;border-radius:8px;background:#0d1319;overflow:hidden}.meter div{height:100%;width:0;background:var(--accent);transition:width .1s}.cal{border-top:1px solid var(--line);padding-top:10px}.cal summary{cursor:pointer;color:var(--accent)}.readout{font-variant-numeric:tabular-nums;color:var(--muted)}.result{padding:8px 0;border-bottom:1px solid var(--line)}footer{font-size:12px;margin:20px 0}#support{font-size:12px}@media(max-width:450px){header,main{padding:12px}.panel,.device{padding:12px}.volume button{padding:8px}.toolbar button{flex-grow:1}h1{font-size:32px}}
+
+.rail {
+  height: clamp(340px, 46svh, 570px);
+  margin: 5px auto;
+  position: relative;
+  max-width: 98px;
+}
+.rail:before,
+.rail:after {
+  content: "";
+  position: absolute;
+  inset: 26px 4px;
+  pointer-events: none;
+}
+.rail:before {
+  background: repeating-linear-gradient(to bottom, #a1aab7 0 2px, transparent 2px 10%);
+  border-bottom: 2px solid #a1aab7;
+}
+.rail:after {
+  width: 10px;
+  margin: auto;
+  background: linear-gradient(to top, var(--accent) var(--fill), #080c10 var(--fill));
+  box-shadow:
+    0 0 0 5px #212731,
+    inset 0 2px 4px #000;
+  border-radius: 6px;
+}
+input.slider {
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  display: block;
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: clamp(60px, 18vw, 78px);
+  height: 52px;
+  border: 1px solid #0e1014;
+  border-radius: 7px;
+  background: linear-gradient(
+    #f9fdff,
+    #b4bbc4 10%,
+    #6e7780 15%,
+    #d8dde3 24%,
+    #f7f9fc 44%,
+    #151a20 45% 55%,
+    #ccd3dc 56%,
+    #acb3bc 80%,
+    #777f88 83%,
+    #dce2e8 90%,
+    #777f8a
+  );
+  box-shadow:
+    0 6px 7px #0009,
+    inset 1px 0 white,
+    inset -2px 0 #828993;
+}
+
+#devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px}
+.device{min-width:0;margin:0;padding:12px}
+.devicehead{flex-wrap:wrap;gap:6px}
+.devicehead strong{overflow-wrap:anywhere;font-size:16px}
+.device .row{justify-content:center}
+.device .row input{min-width:0;max-width:100%}
+.device .row button{padding:7px;flex:auto}
+.device:only-child .rail{max-width:160px}
+.device:only-child .slider::-webkit-slider-thumb{width:110px}
+.device .readout{text-align:center;font-variant-numeric:tabular-nums}
+.edit,.steps{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto}
+.edit{color:var(--muted);font-size:13px}
+.edit input[type=number]{font:bold 32px/1.2 system-ui;color:var(--accent);text-align:center;width:112px;padding:4px;appearance:textfield;background:#0d161e}
+.edit input::-webkit-inner-spin-button{appearance:none}
+.steps{max-width:300px}
+.steps button{flex:1;font-size:22px;line-height:1}
+.slider:active{cursor:grabbing}
+.slider:focus-visible{outline:2px solid var(--accent)}
+.device.preview .readout{color:var(--accent)}
+#devices:has(.device:nth-child(2)){grid-auto-flow:column;grid-auto-columns:minmax(225px,1fr);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x proximity}
+.device{scroll-snap-align:start}
+main>.toolbar:first-child{position:sticky;top:0;z-index:4;background:var(--bg);padding:5px 0}
 </style></head><body><p style="text-align:center;color:#ffbc71">서보 단독 시험 · 벨트 분리 필수 · 부팅 시 150° 이동</p>
 <header><div><span class="eyebrow">STAGE CONTROL / V0.3</span><h1>StageSync<span class="dot">.</span></h1><p>앰프 원격 제어 · BLE</p></div><span id="mode" class="pill">실제 모드</span></header>
 <main><div class="toolbar"><button id="connect" class="primary">＋ BLE 장치 연결</button><button id="demo">데모 3대</button><button id="stop" class="danger">긴급 STOP</button></div><div id="notice" role="status" aria-live="polite">장치 연결 후 보정을 진행하세요. 첫 구동 시 벨트를 분리하세요.</div><p id="support" class="muted"></p>
-<section><div class="sectionhead"><h2>앰프 <span id="count" class="pill">0 / 3</span></h2><small>0–10 · 0.1 단위</small></div><div id="devices"></div></section>
+<section><div class="sectionhead"><h2>앰프 <span id="count" class="pill">0 / 3</span></h2><small>실시간 제어 · 0.1 단위</small></div><div id="devices"></div></section>
 <section class="panel"><h2>그룹 제어</h2><p class="muted">체크한 연결·활성 장치에만 적용됩니다. 상한에 걸린 장치는 건너뜁니다(상대 조정은 상한에서 제한).</p><div class="toolbar"><button data-group="-5">−0.5</button><button data-group="5">＋0.5</button><input id="groupValue" type="number" min="0" max="10" step="0.1" value="3.0" aria-label="그룹 볼륨"><button id="groupSet">값 적용</button><button id="mute">전체 0</button></div></section>
 <section class="panel"><div class="sectionhead"><h2>순차 사운드체크</h2><span class="pill">상대 dBFS</span></div><p class="muted">같은 위치, 같은 테스트 신호/연주 세기. 측정 대상 한 대만 소리를 내세요. 마이크 자동 게인이 꺼지지 않으면 결과가 부정확할 수 있습니다.</p><label for="reference">기준 앰프</label><select id="reference"></select><label for="targets">비교 대상 (순차)</label><div id="targets"></div><div class="toolbar"><button id="soundStart" class="primary">사운드체크 시작</button><button id="soundCancel" disabled>취소</button></div><div id="soundStep" class="soundstep" aria-live="polite">기준 앰프와 비교할 앰프를 선택하세요.</div><div class="meter"><div id="meterBar"></div></div><div class="toolbar"><button id="measure" disabled>5초 측정</button><button id="adjust" disabled>추천값 적용</button><button id="next" disabled>다음 앰프</button></div><div id="results"></div></section>
 <details class="panel"><summary>사용법 / 안전</summary><p>전원 인가 시 150°로 이동합니다. 표시값은 명령각입니다. STOP은 PWM 출력을 끕니다. 재연결 후 필요하면 중앙에서 재시작하세요.</p></details>
@@ -25,10 +115,11 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefine
 function btn(text,fn,disabled=false,cls=''){const e=el('button',text,cls);e.disabled=disabled;e.onclick=fn;return e;}
 function inp(type,value,attrs={}){const e=el('input');e.type=type;e.value=value;Object.assign(e,attrs);return e;}
 function confirmAction(text,fn){if(window.confirm(text))return run(fn);}
-async function run(fn){if(busy)return;busy=true;render();try{await fn()}catch(e){note(e.message||String(e),true)}finally{busy=false;render()}}
+let live=null,stopping=false;
+async function run(fn){if(busy||live||stopping)return;busy=true;render();try{await fn()}catch(e){note(e.message||String(e),true)}finally{busy=false;render()}}
 function canControl(d){return d.connected&&d.s.auth&&d.s.armed&&!busy&&!session;}
 async function read(d){d.s=decode(await d.state.readValue());return d.s;}
-async function wire(d,op,val){if(!d.connected)throw Error(d.name+' 연결 끊김');if(d.demo){await sleep(40);demoCommand(d,op,val);return d.s;}await read(d);const seq=(d.s.seq+1)&65535;await d.cmd.writeValueWithResponse(encode(seq,op,val));const deadline=Date.now()+4000;do{await sleep(100);await read(d);if(d.s.seq===seq){if(d.s.result)throw Error(d.name+': '+(err[d.s.result]||'오류'));return d.s;}}while(Date.now()<deadline&&d.connected);throw Error(d.name+' 명령 응답 시간 초과. 재시도 전 상태 확인/STOP 필요');}
+async function wire(d,op,val){if(!d.connected)throw Error(d.name+' 연결 끊김');if(d.demo){await sleep(40);demoCommand(d,op,val);return d.s;}await read(d);if(stopping&&op===OP.VOL)return;const seq=(d.s.seq+1)&65535;await d.cmd.writeValueWithResponse(encode(seq,op,val));const deadline=Date.now()+4000;do{await sleep(op===OP.VOL?25:100);if(stopping&&op===OP.VOL)return;await read(d);if(d.s.seq===seq){if(d.s.result)throw Error(d.name+': '+(err[d.s.result]||'오류'));return d.s;}}while(Date.now()<deadline&&d.connected);throw Error(d.name+' 명령 응답 시간 초과. 재시도 전 상태 확인/STOP 필요');}
 function send(d,op,val=0){const p=(d.queue||Promise.resolve()).catch(()=>{}).then(()=>wire(d,op,val));d.queue=p;return p;}
 async function settle(d){const limit=Date.now()+6000;while(d.s.moving&&Date.now()<limit){await sleep(120);if(!d.demo)await read(d);}if(d.s.moving)throw Error('모터 명령 이동 시간 초과');}
 async function setVol(d,v){if(v>d.s.cap)throw Error(d.name+' 최대 볼륨 '+fmt(d.s.cap));await send(d,OP.VOL,v);}
@@ -36,14 +127,86 @@ async function add(){if(!navigator.bluetooth)throw Error('Android Chrome/HTTPS�
 async function attach(d){const server=await d.device.gatt.connect();const svc=await server.getPrimaryService(SERVICE);d.cmd=await svc.getCharacteristic(COMMAND);d.state=await svc.getCharacteristic(STATE);d.connected=true;try{await read(d)}catch(e){d.connected=false;d.device.gatt.disconnect();throw e;}}
 function demoCommand(d,op,v){let s=d.s;s.seq++;s.result=0;const bad=()=>{throw Error('데모: 현재 상태에서 실행 불가')};if(op===OP.STOP){Object.assign(s,{armed:false,prep:false,pwm:false,calMode:false,minSet:false});return;}if(op===OP.AUTH){s.auth=v===1234;if(!s.auth)bad();return;}if(!s.auth)bad();switch(op){case OP.CENTER:Object.assign(s,{armed:true,pwm:true,vol:50,us:1500,target:1500});break;case OP.VOL:if(!s.armed||v>s.cap)bad();s.vol=v;s.us=s.target=Math.round(s.min+(s.max-s.min)*v/100);break;default:bad();}}
 function initDemo(){if(devices.some(d=>!d.demo))throw Error('실제 장치를 모두 제거한 후 데모를 실행하세요.');demo=true;devices=names.map((name,i)=>({name,id:'demo'+i,checked:true,connected:true,demo:true,s:{seq:0,auth:true,cal:true,armed:true,prep:false,calMode:false,minSet:false,pwm:true,moving:false,vol:50,cap:100,min:500,max:2500,us:1500,target:1500}}));note('데모 모드: BLE와 음량은 시뮬레이션입니다. 실제 모터·마이크 미사용.');}
-function render(){const root=$('devices');const opened=new Set([...root.querySelectorAll('details[open]')].map(x=>x.dataset.id));root.replaceChildren();$('mode').textContent=demo?'DEMO · 가상':'실제 BLE';$('count').textContent=devices.filter(d=>d.connected).length+' / 3';$('connect').disabled=busy||!!session||demo||devices.length>=3;$('demo').disabled=busy||!!session||devices.some(d=>!d.demo);$('stop').disabled=devices.length===0;
+function render(){live=null;const root=$('devices');const opened=new Set([...root.querySelectorAll('details[open]')].map(x=>x.dataset.id));root.replaceChildren();$('mode').textContent=demo?'DEMO · 가상':'실제 BLE';$('count').textContent=devices.filter(d=>d.connected).length+' / 3';$('connect').disabled=busy||!!session||demo||devices.length>=3;$('demo').disabled=busy||!!session||devices.some(d=>!d.demo);$('stop').disabled=devices.length===0;
 for(const d of devices){const s=d.s;const card=el('article',undefined,'device'),head=el('div',undefined,'devicehead'),check=inp('checkbox','',{checked:d.checked,disabled:busy||!!session});check.setAttribute('aria-label','그룹 선택 '+d.name);check.onchange=()=>{d.checked=check.checked};head.append(check);const name=el('div',undefined,'flex');const title=el('strong',d.name);name.append(title,el('div',d.connected?(s.armed&&s.auth?'● 활성 · 명령 위치':s.auth?'● 정지':'● PIN 인증 필요'):'○ 연결 끊김','muted'));head.append(name);head.append(btn('제거',()=>run(async()=>{if(d.connected){try{await send(d,OP.STOP)}finally{if(!d.demo)d.device.gatt.disconnect();}}devices=devices.filter(x=>x!==d);if(!devices.length)demo=false;}),busy||!!session));card.append(head);
 if(!d.connected){card.append(btn('재연결',()=>run(()=>attach(d)),busy||!!session));root.append(card);continue;}
 if(!s.auth){const pin=inp('password','1234',{inputMode:'numeric',maxLength:4});pin.setAttribute('aria-label','접근 PIN');const row=el('div',undefined,'row');row.append(pin,btn('PIN 인증',()=>run(async()=>{if(!/^\d{4}$/.test(pin.value))throw Error('PIN 4자리');await send(d,OP.AUTH,Number(pin.value));note('인증 완료')}),busy||!!session));card.append(row);}
-const v=el('div',undefined,'volume'),off=!canControl(d);const slider=inp('range',s.vol||0,{min:0,max:s.cap??60,step:1,disabled:off});slider.setAttribute('aria-label',d.name+' 볼륨');const num=inp('number',fmt(s.vol||0),{min:0,max:(s.cap??60)/10,step:0.1,disabled:off});num.setAttribute('aria-label',d.name+' 숫자 볼륨');slider.oninput=()=>num.value=fmt(Number(slider.value));slider.onchange=()=>run(()=>setVol(d,Number(slider.value)));num.onchange=()=>run(()=>setVol(d,volume(num.value)));v.append(btn('−',()=>run(()=>setVol(d,Math.max(0,s.vol-1))),off),slider,btn('＋',()=>run(()=>setVol(d,Math.min(s.cap,s.vol+1))),off),num);const label=el('div','','readout');
-const showAngle=n=>label.textContent='목표 '+(n*3)+'° · '+(500+n*20)+' µs'+(s.pwm?'':' · PWM 정지');
-showAngle(s.vol);
-slider.oninput=()=>{num.value=fmt(+slider.value);showAngle(+slider.value)};
+
+const off=!canControl(d), cap=s.cap??100;
+card.style.setProperty('--accent',['#6ce3ca','#94c7ff','#ffc37a'][devices.indexOf(d)]);
+const v=el('div',undefined,'strip'), rail=el('div',undefined,'rail');
+const slider=inp('range',0,{min:0,max:cap,step:1,disabled:off});
+slider.value=s.vol;
+slider.className='slider';
+slider.dataset.id=d.id;
+slider.setAttribute('aria-label',d.name+' 볼륨');
+const num=inp('number',fmt(s.vol),{min:0,max:cap/10,step:0.1,disabled:off,inputMode:'decimal'});
+num.setAttribute('aria-label',d.name+' 숫자 볼륨');
+const edit=el('label',undefined,'edit'), label=el('div','','readout');
+edit.append(num,'직접 입력');
+num.onfocus=()=>num.select();
+num.onchange=()=>run(()=>setVol(d,volume(num.value)));
+function display(n,preview=false){
+  card.classList.toggle('preview',preview);
+  card.style.setProperty('--fill',(cap?n/cap*100:0)+'%');
+  slider.setAttribute('aria-valuetext',fmt(n));
+  num.value=fmt(n);
+  label.textContent=(preview?'실시간 목표 ':'목표 ')+n*3+'° · '+(500+n*20)+' µs'+(s.pwm?'':' · PWM 정지');
+}
+display(s.vol);
+// Only the newest target survives while the previous BLE command is in flight.
+const drag={slider,pending:null,sending:false,done:false};
+async function flush(){
+  if(live!==drag||drag.sending)return;
+  drag.sending=true;
+  try{
+    while(live===drag && drag.pending!==null){
+      const target=drag.pending;
+      drag.pending=null;
+      if(target!==d.s.vol)await setVol(d,target);
+    }
+  }catch(e){
+    if(live===drag){note(e.message,true);render()}
+  }finally{
+    drag.sending=false;
+    if(live===drag&&drag.done)render();
+  }
+}
+slider.onpointerdown=e=>{
+  if(stopping||!canControl(d)||live&&(live!==drag||drag.done)){e.preventDefault();return}
+  live=drag;
+  drag.done=false;
+  slider.setPointerCapture(e.pointerId);
+};
+slider.oninput=()=>{
+  if(stopping||!slider.isConnected||!canControl(d)||live&&live!==drag)return;
+  live=drag;
+  drag.pending=Number(slider.value);
+  display(drag.pending,true);
+  flush();
+};
+function finish(cancel=false){
+  if(live!==drag||drag.done)return;
+  drag.pending=cancel?null:Number(slider.value);
+  drag.done=true;
+  flush();
+}
+slider.onchange=()=>finish();
+slider.onlostpointercapture=()=>finish();
+slider.onpointercancel=()=>finish(true);
+slider.onkeydown=e=>{
+  const delta={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];
+  if(!delta)return;
+  e.preventDefault();
+  const n=s.vol+delta;
+  if(e.repeat||n<0||n>cap)return;
+  run(()=>setVol(d,n)).then(()=>[...$('devices').querySelectorAll('.slider')].find(x=>x.dataset.id===d.id)?.focus({preventScroll:true}));
+};
+rail.append(slider);
+const steps=el('div',undefined,'steps');
+for(const n of [-1,1])steps.append(btn(n>0?'＋':'−',()=>run(()=>setVol(d,s.vol+n)),off||s.vol+n<0||s.vol+n>cap));
+v.append(edit,rail,steps);
+
 const row=el('div',undefined,'row');
 for(const n of [0,50,100])row.append(btn(n===50?'중앙 150°':n*3+'°',()=>run(()=>setVol(d,n)),off));
 if(!s.armed&&s.auth)row.append(btn('중앙에서 재시작',()=>confirmAction('벨트를 분리했나요? 서보가 150°로 이동합니다.',()=>send(d,OP.CENTER)),busy||!!session));
@@ -53,7 +216,7 @@ for(const b of document.querySelectorAll('[data-group],#groupSet'))b.disabled=bu
 renderSound();}
 async function group(val,relative=false,all=false){const ds=all?active():selected();const results=await Promise.allSettled(ds.map(async d=>{if(relative)return setVol(d,clamp(d.s.vol+val,0,d.s.cap));if(val>d.s.cap)throw Error(d.name+' 상한 초과, 건너뜀');return setVol(d,val)}));const bad=results.filter(x=>x.status==='rejected');note(`${ds.length-bad.length}/${ds.length}대 명령 수락`+(bad.length?' · '+bad.map(x=>x.reason.message).join(' / '):''),!!bad.length);}
 function cancelSound(msg='사운드체크 취소'){epoch++;abort?.abort();abort=null;session=null;$('soundStep').textContent=msg;$('meterBar').style.width='0';}
-async function emergency(){cancelSound('STOP: 자동 조정 중단');const ds=devices.filter(d=>d.connected);const res=await Promise.allSettled(ds.map(d=>send(d,OP.STOP)));note('STOP '+res.filter(r=>r.status==='fulfilled').length+'/'+ds.length+'대 응답. 실제 음소거 아님. 재활성화 필요.',res.some(r=>r.status==='rejected'));render();}
+async function emergency(){if(stopping)return;stopping=true;live=null;cancelSound('STOP: 자동 조정 중단');const ds=devices.filter(d=>d.connected);const res=await Promise.allSettled(ds.map(d=>send(d,OP.STOP)));stopping=false;note('STOP '+res.filter(r=>r.status==='fulfilled').length+'/'+ds.length+'대 응답. 실제 음소거 아님. 재활성화 필요.',res.some(r=>r.status==='rejected'));render();}
 $('connect').onclick=()=>run(add);$('demo').onclick=()=>run(initDemo);$('stop').onclick=emergency;document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>run(()=>group(Number(b.dataset.group),true)));$('groupSet').onclick=()=>run(()=>group(volume($('groupValue').value)));$('mute').onclick=()=>{cancelSound();run(()=>group(0,false,true))};
 function renderSound(){const a=active(),ref=$('reference'),old=ref.value,oldBoxes=new Map([...$('targets').querySelectorAll('input')].map(e=>[e.value,e.checked]));ref.replaceChildren();for(const d of a){const o=el('option',d.name);o.value=d.id;ref.append(o)}if(a.some(d=>d.id===old))ref.value=old;ref.disabled=busy||!!session;const targets=$('targets');targets.replaceChildren();for(const d of a.filter(d=>d.id!==ref.value)){const l=el('label',undefined,'inline'),c=inp('checkbox',d.id,{checked:oldBoxes.get(d.id)??true,disabled:busy||!!session});l.append(c,document.createTextNode(d.name));targets.append(l)}$('soundStart').disabled=busy||!!session||a.length<2;$('soundCancel').disabled=!session;$('measure').disabled=busy||!session||session.done||session.pending!==null;$('adjust').disabled=busy||!session||session.pending===null;$('next').disabled=busy||!session||!session.refRead||session.index<0||session.last===null;}
 $('reference').onchange=renderSound;
@@ -67,6 +230,8 @@ $('measure').onclick=()=>run(async()=>{const s=session;if(!s)return;const token=
 $('adjust').onclick=()=>run(async()=>{const s=session;if(!s||s.pending===null)return;const token=epoch,d=current(),v=s.pending;if(!window.confirm(d.name+' 볼륨 '+fmt(v)+' 적용? 다른 앰프는 연주하지 마세요.'))return;if(token!==epoch)return;await setVol(d,v);await settle(d);if(token!==epoch||session!==s)return;s.pending=null;s.steps++;s.last=null;appendResult(d.name+' → 볼륨 '+fmt(v)+' 명령 수락');instruction();});
 $('next').onclick=()=>{const s=session;if(!s)return;s.index++;s.pending=null;s.last=null;s.steps=0;if(s.index>=s.targets.length){cancelSound('사운드체크 종료 · 측정 결과를 확인하세요.');note('순차 사운드체크 완료 (일부 항목은 사용자가 건너뛰었을 수 있음).');}else instruction();render()};
 $('support').textContent=window.isSecureContext?(navigator.bluetooth?'BLE 지원 브라우저 · 마이크 권한 필요':'이 브라우저는 Web Bluetooth를 제공하지 않음 · 데모 가능'):'HTTPS 필요 · 실제 BLE/마이크 연결 불가';
+
 // Only poll idle connections; no concurrent GATT reads during commands.
-setInterval(()=>{if(busy||session)return;const ds=devices.filter(d=>d.connected&&!d.demo&&d.s.moving);if(!ds.length)return;busy=true;Promise.allSettled(ds.map(d=>read(d))).finally(()=>{busy=false;render()});},700);
-render();</script></body></html>
+setInterval(()=>{if(live||stopping||busy||session||document.querySelector(".slider:active,.edit:focus-within,.device.preview"))return;const ds=devices.filter(d=>d.connected&&!d.demo&&d.s.moving);if(!ds.length)return;for(const d of ds){if(d.polling)continue;d.polling=true;d.queue=(d.queue||Promise.resolve()).catch(()=>{}).then(()=>read(d)).catch(()=>{}).finally(()=>{d.polling=false});}},700);
+render();
+</script></body></html>
